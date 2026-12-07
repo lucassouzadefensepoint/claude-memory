@@ -1,0 +1,14 @@
+{
+  "name": "session-journal",
+  "owner": {
+    "name": "Lucas Souza"
+  },
+  "description": "Session journal for Claude Code, kept in a private git repo you own.",
+  "plugins": [
+    {
+      "name": "session-journal",
+      "source": "./",
+      "description": "Session journal for Claude Code, kept in a private git repo you own."
+    }
+  ]
+}
