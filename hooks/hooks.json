@@ -23,6 +23,18 @@
           }
         ]
       }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/scripts/memory_mirror.py\" || python -I \"${CLAUDE_PLUGIN_ROOT}/scripts/memory_mirror.py\"",
+            "shell": "bash",
+            "timeout": 30
+          }
+        ]
+      }
     ]
   }
 }

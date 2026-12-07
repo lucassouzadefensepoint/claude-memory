@@ -16,7 +16,11 @@ Set up the claude-memory session journal for this user. Work through these steps
    ```
    Use forward slashes on Windows.
 6. In the journal repo, add `.state/` to `.gitignore` (create it if missing) and commit that change.
-7. Check for old journal hooks in `~/.claude/settings.json` that call another `session_journal.py`. If there are any, show them and offer to remove them, or both would capture the same sessions.
-8. Tell the user it works from the next reply on: after one more message, `sessions/raw/` in the journal repo holds a log for this session, and a push happens at most every 10 minutes.
+7. Check for old journal hooks in `~/.claude/settings.json` that call another `session_journal.py` or `memory-mirror.py`. If there are any, show them and offer to remove them, or both would capture the same sessions or mirror the memory twice.
+8. Ask whether the user wants the daily digest, ledger and weekly dreaming. If yes:
+   - Copy `${CLAUDE_PLUGIN_ROOT}/templates/SPEC.md` to `<repo>/SPEC.md` and `${CLAUDE_PLUGIN_ROOT}/templates/routine-prompt.md` to `<repo>/tools/routine-prompt.md`, write `<repo>/tools/routine.yml` with `mode: dry-run` and `<repo>/tools/routine-state.json` with `{}`. Commit and push.
+   - Offer to set `autoDreamEnabled: false` in `~/.claude/settings.json`, so `/dream` is the only process that rewrites memory.
+   - Tell the user to create the cloud routine with `/schedule`: daily, on the journal repo, prompt "Follow tools/routine-prompt.md". After the first dry-run branch looks right, switch `routine.yml` to `mode: live`.
+9. Tell the user it works from the next reply on: after one more message, `sessions/raw/` in the journal repo holds a log for this session, and a push happens at most every 10 minutes.
 
 Remind the user that the scrubber masks common secret shapes (passwords in assignments, bearer tokens, API keys, long tokens) but cannot catch everything, so avoid pasting secrets into sessions.

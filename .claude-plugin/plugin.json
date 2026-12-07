@@ -1,6 +1,6 @@
 {
   "name": "session-journal",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "description": "Journals your Claude Code sessions (your prompts and Claude's replies) into a private git repo you own, so decisions survive compaction, closed sessions and machine switches.",
   "author": {

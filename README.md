@@ -26,6 +26,7 @@ Each project folder also covers the git worktrees inside it. An empty `projects`
 |---|---|---|
 | `Stop` | After every Claude reply | Appends the new text to `sessions/raw/YYYY-MM-DD-<id>.md`. Commits and pushes at most every 10 minutes, in the background |
 | `SessionStart` | Session start, resume, compact | `git pull`; recovers sessions from the last 3 days whose log fell behind (crash, killed terminal); after compact or resume, tells Claude where this session's log is |
+| `SessionEnd` | Session end | Mirrors each captured project's Claude Code memory (`~/.claude/projects/<slug>/memory/`) into `memory/<project>/`, scrubbed. Never writes back |
 
 Kept: your prompts, Claude's text replies, your answers to Claude's questions.
 Dropped: tool calls and results, thinking, system messages, subagent traffic, headless runs (`claude -p`, SDK).
@@ -34,14 +35,22 @@ Per-session watermarks live in `<repo>/.state/` (git-ignored), so every run is i
 
 ## Skills
 
-The plugin also ships two read-only skills over the journal repo. They answer in the language you write in.
+They answer in the language you write in.
 
 | Skill | Use it for |
 |---|---|
-| `/ask-wiki <question>` | "When did we decide X?" Searches digests, 1:1 notes, Slack DMs, project notes and, when needed, raw logs, and cites the source of every fact |
-| `/coachee-summary <name>` | Prep a 1:1: current state, open actions, recurring themes and an agenda, from `people/<slug>/` |
+| `/ask-wiki <question>` | "When did we decide X?" Searches digests, 1:1 notes, Slack DMs, project notes and, when needed, raw logs, and cites the source of every fact. Read-only |
+| `/coachee-summary <name>` | Prep a 1:1: current state, open actions, recurring themes and an agenda, from `people/<slug>/`. Read-only |
+| `/dream [date]` | Review the routine's weekly memory proposal item by item and apply only what you approve to your local memory |
 
-Only `sessions/raw/` is written by the hooks. `sessions/digest/`, `people/` and `projects/` come from your own digest routine or notes; the skills skip folders that do not exist.
+## Daily routine and dreaming
+
+The hooks write `sessions/raw/` and `memory/`. Everything else comes from a cloud routine you schedule with `/schedule` (it runs with your PC off). `/journal-setup` offers to copy the templates into your journal repo:
+
+- `templates/routine-prompt.md` → `tools/routine-prompt.md`: daily session digests, a ledger of lessons (corrections, preferences, gotchas), a weekly dream that proposes memory changes, and optional 1:1 sync for managers from `people/roster.yml`.
+- `templates/SPEC.md` → `SPEC.md`: the repo layout and the ledger and dream formats.
+
+Start in `mode: dry-run` (pushes a branch) and switch to `live` once a run looks right. Set `autoDreamEnabled: false` so `/dream` is the only process that rewrites memory.
 
 ## Privacy
 
